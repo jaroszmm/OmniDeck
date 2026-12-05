@@ -50,7 +50,7 @@ C.ITEMS = {
   -- in flight: PID / Q PID / TRIM rows only; everything else stays view only while armed
   { "flightEdit", "Params: edit in flight", { { 0, "Off" }, { 1, "Gains and trim" } } },
   -- one-tap commands (calibrations, profiles, reboot) for the detected flight controller, tools.lua
-  { "toolsPage", "Tools page", { { 0, "Off" }, { 1, "On" } } },
+  { "toolsPage", "Stick commands", { { 0, "Off" }, { 1, "On" } } },
   -- voice and alarms
   { "voice", "Voice", "packs" },
   { "beep", "Message beep", { { 1, "Every message" }, { 2, "Warnings and errors" }, { 0, "Off" } } },
