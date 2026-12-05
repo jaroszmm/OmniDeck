@@ -136,7 +136,7 @@ local function configure(w)
   form.addChoiceField(line, nil, { { "Off", 0 }, { "Gains and trim", 1 } },
     function() return w.flightEdit end, function(v) w.flightEdit = v end)
   -- one-tap commands (calibrations, profiles, reboot) for the detected flight controller
-  line = form.addLine("Tools page")
+  line = form.addLine("Stick commands")
   form.addChoiceField(line, nil, { { "Off", 0 }, { "On", 1 } },
     function() return w.toolsPage end, function(v) w.toolsPage = v end)
   -- voice and alarms
