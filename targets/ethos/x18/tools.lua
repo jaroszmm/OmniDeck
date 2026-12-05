@@ -133,9 +133,9 @@ function M.paint(P, w, W, H, s, u, ctx)
   local kind, rows = current(P, s)
   local why, more = TL.blocked(s)
   local msg = nil
-  if kind == "PX4" then why, more = "No tools for PX4", "Calibrate in QGroundControl."
-  elseif kind == "MAV" then why, more = "No tools over MAVLink", s.mavFc .. " over mLRS MAVLink: use its Configurator."
-  elseif why then why = (string.gsub(why, "^Parameters", "Tools"))
+  if kind == "PX4" then why, more = "No stick commands for PX4", "Calibrate in QGroundControl."
+  elseif kind == "MAV" then why, more = "No stick commands over MAVLink", s.mavFc .. " over mLRS MAVLink: use its Configurator."
+  elseif why then why = (string.gsub(why, "^Parameters", "Stick commands"))
   elseif not kind or not TL.ready() then
     msg = (P.inav.state == "reboot") and "Rebooting..." or "Connecting to the flight controller..."
   end
@@ -174,7 +174,7 @@ function M.paint(P, w, W, H, s, u, ctx)
   lcd.color(C.dim)
   lcd.drawText(6, barH + 3, head)
   lcd.color(armed and C.bad or C.ok)
-  local st = armed and "ARMED: tools locked" or "DISARMED"
+  local st = armed and "ARMED: commands locked" or "DISARMED"
   local stw = lcd.getTextSize(st)
   lcd.drawText(W - stw - 6, barH + 3, st)
 
